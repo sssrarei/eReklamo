@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>{% block title %}eReklamo{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: #0b0b0b;
+        }
+
+        nav {
+            background: #eaf2f6;
+            padding: 18px 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-left img {
+            width: 58px;
+        }
+
+        .brand {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .nav-links a {
+        margin-left: 35px;
+        font-size: 20px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #0b0b0b;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover {
+        background: rgba(11, 60, 109, 0.12);
+        color: #0b3c6d;
+         }
+
+        .content {
+            padding: 80px 70px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-left">
+        <img src="{% static 'logo.png' %}" alt="Logo">
+        <div class="brand">eReklamo</div>
+    </div>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'faq' %}">FAQ</a>
+            <a href="{% url 'logout' %}">LOGOUT</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+{% if messages %}
+    <div style="max-width: 700px; margin: 20px auto;">
+        {% for message in messages %}
+            <div style="
+                background:#fff3cd;
+                padding:14px 20px;
+                border-radius:8px;
+                margin-bottom:10px;
+                font-weight:600;
+                text-align:center;
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

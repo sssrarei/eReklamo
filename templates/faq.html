@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ - eReklamo{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <h2 class="mb-4 text-center">Frequently Asked Questions</h2>
+    <p class="text-center mb-5">Find answers to the most common questions about the eReklamo system.</p>
+
+    <div class="accordion" id="faqAccordion">
+
+        <!-- 1 -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header" id="faq1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer1">
+                    Ano ang eReklamo System?
+                </button>
+            </h2>
+            <div id="answer1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Ang eReklamo ay isang Barangay Complaint Management System na nagbibigay daan para magpasa ng reklamo online at mas mapabilis ang pag-aasikaso.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer2">
+                    Kailangan ba may account para mag-file ng complaint?
+                </button>
+            </h2>
+            <div id="answer2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Oo. Kailangan mag-register upang ma-track ang status ng bawat complaint at para makapag-view ng history.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer3">
+                    Pwede bang i-edit o i-delete ang complaint?
+                </button>
+            </h2>
+            <div id="answer3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Hindi. Kapag naisumite na ang complaint, dederecho ito sa barangay admin para i-review. Subalit pwede ito i-update ng admin kung kinakailangan.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header" id="faq4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer4">
+                    Paano malalaman ang status ng complaint?
+                </button>
+            </h2>
+            <div id="answer4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Makikita mo ang status sa iyong Complaint History page pagkatapos mag-login.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header" id="faq5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#answer5">
+                    Saan mapupunta ang complaint ko?
+                </button>
+            </h2>
+            <div id="answer5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Lahat ng complaints ay papasok sa admin dashboard ng barangay upang ma-assign at ma-action-an.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

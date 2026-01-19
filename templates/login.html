@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 40px 35px;
+        background: #eef2f5;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .form-container h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .form-container label {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .form-container input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    .form-btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        background: #cdd4d9;
+        transition: .3s;
+        cursor: pointer;
+    }
+
+    .form-btn:hover {
+        background: #003366;
+        color: white;
+    }
+
+    .form-container p {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 16px;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="form-btn">Login</button>
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="{% url 'register' %}">Register here</a>
+    </p>
+</div>
+
+{% endblock %}

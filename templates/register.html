@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 40px 35px;
+        background: #eef2f5;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .form-container h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .form-container label {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .form-container input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    .form-btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        background: #cdd4d9;
+        transition: .3s;
+        cursor: pointer;
+    }
+
+    .form-btn:hover {
+        background: #003366;
+        color: white;
+    }
+
+</style>
+
+<div class="form-container">
+    <h2>Register</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="form-btn">Create Account</button>
+    </form>
+</div>
+
+{% endblock %}

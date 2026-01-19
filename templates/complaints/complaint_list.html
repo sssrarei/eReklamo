@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}My Complaints{% endblock %}
+
+{% block content %}
+
+<style>
+    .list-container {
+        width: 95%;
+        max-width: 900px;
+        margin: 40px auto;
+        font-family: 'Inter', sans-serif;
+    }
+
+    h2 {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        color: #0b3c6d;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0,0,0,0.06);
+    }
+
+    th {
+        background: #0b3c6d;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        font-size: 15px;
+    }
+
+    tr:hover {
+        background: #f6f9fc;
+    }
+</style>
+
+<div class="list-container">
+    <h2>My Complaints</h2>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Date Filed</th>
+            <th>Photo</th>
+        </tr>
+
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.category }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.status }}</td>
+            <td>{{ c.date_submitted }}</td>
+            <td>
+                {% if c.photo %}
+                    <img src="{{ c.photo.url }}" width="80" style="border-radius:4px;">
+                {% else %}
+                    No photo
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

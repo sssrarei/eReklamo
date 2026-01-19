@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}File a Complaint - eReklamo{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-wrapper {
+        max-width: 720px;
+        margin: 60px auto 0;
+        background: white;
+        padding: 40px 50px;
+        border-radius: 12px;
+        border: 1px solid #d8d8d8;
+    }
+
+    h1 {
+        font-family: 'Inter', sans-serif;
+        color: #0b3c6d;
+        font-weight: 800;
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    p.subtitle {
+        font-size: 18px;
+        color: #444;
+        margin-bottom: 40px;
+    }
+
+    label {
+        font-weight: 700;
+        font-size: 16px;
+        color: #111;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+        margin-bottom: 26px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    textarea {
+        resize: none;
+        height: 150px;
+    }
+
+    .btn-submit {
+        background: #0b3c6d;
+        color: white;
+        padding: 16px 40px;
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        margin-top: 15px;
+    }
+
+    .btn-submit:hover {
+        opacity: .85;
+    }
+
+    .back-btn {
+        text-decoration: none;
+        font-size: 16px;
+        margin-top: 20px;
+        display: inline-block;
+        font-weight: 700;
+        color: #0b3c6d;
+    }
+
+    /* complaint history table */
+
+    .history-box {
+        max-width: 950px;
+        margin: 60px auto;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .history-box h2 {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        color: #0b3c6d;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0,0,0,0.06);
+    }
+
+    th {
+        background: #0b3c6d;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        font-size: 15px;
+    }
+
+    tr:hover {
+        background: #f6f9fc;
+    }
+
+    .no-history {
+        text-align: center;
+        padding: 40px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #555;
+    }
+
+</style>
+
+
+<!-- =====================
+    FORM SECTION
+====================== -->
+<div class="form-wrapper">
+
+    <h1>File a Complaint</h1>
+    <p class="subtitle">
+        Help improve the barangay by submitting your concerns directly.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Category</label>
+        {{ form.category }}
+
+        <label>Title</label>
+        {{ form.title }}
+
+        <label>Description</label>
+        {{ form.description }}
+
+        <label>Photo (optional)</label>
+        {{ form.photo }}
+
+        <button type="submit" class="btn-submit">
+            Submit Complaint
+        </button>
+    </form>
+
+    <a href="{% url 'home' %}" class="back-btn">
+        ← Back to Home
+    </a>
+
+</div>
+
+
+
+<!-- =====================
+    HISTORY SECTION
+====================== -->
+<div class="history-box">
+
+    <h2>My Complaint History</h2>
+
+    {% if history %}
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Date Filed</th>
+            <th>Photo</th>
+        </tr>
+
+        {% for c in history %}
+        <tr>
+            <td>{{ c.category }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.status }}</td>
+            <td>{{ c.date_submitted|date:"M d, Y - h:i A" }}</td>
+            <td>
+                {% if c.photo %}
+                    <img src="{{ c.photo.url }}" width="80" style="border-radius:4px;">
+                {% else %}
+                    No photo
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+        <p class="no-history">
+            You have not submitted any complaints yet.
+        </p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

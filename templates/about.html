@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About - eReklamo{% endblock %}
+
+{% block content %}
+<style>
+.about-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+.about-container h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #0b3c6d;
+}
+
+.about-container p {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+</style>
+
+<div class="about-container">
+    <h1>About eReklamo</h1>
+
+    <p>
+        eReklamo is a digital reporting platform designed to provide citizens 
+        an accessible way to submit complaints and suggestions to their barangay.
+    </p>
+
+    <p>
+        Our goal is to improve communication, transparency, and efficiency in 
+        addressing community issues such as garbage concerns, drainage damage, 
+        noise complaints, and more.
+    </p>
+
+    <p>
+        The platform allows users to:
+        <br>✔ Submit complaints with photos
+        <br>✔ Track complaint progress
+        <br>✔ Send community suggestions
+    </p>
+
+    <p>
+        Together, we build a better barangay.
+    </p>
+</div>
+
+{% endblock %}
+s

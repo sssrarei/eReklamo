@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}My Suggestions{% endblock %}
+
+{% block content %}
+
+<style>
+    .list-container {
+        width: 95%;
+        max-width: 700px;
+        margin: 40px auto;
+        font-family: 'Inter', sans-serif;
+    }
+
+    h2 {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        color: #0b3c6d;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0,0,0,0.06);
+    }
+
+    th {
+        background: #0b3c6d;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        font-size: 15px;
+    }
+
+    tr:hover {
+        background: #f6f9fc;
+    }
+
+    .empty-row {
+        text-align: center;
+        padding: 20px;
+        color: gray;
+    }
+</style>
+
+<div class="list-container">
+    <h2>My Suggestions</h2>
+
+    <table>
+        <tr>
+            <th>Suggestion</th>
+            <th>Date</th>
+        </tr>
+
+        {% for s in suggestions %}
+        <tr>
+            <td>{{ s.suggestion }}</td>
+            <td>{{ s.date_submitted|date:"M d, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="empty-row">No suggestions submitted yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

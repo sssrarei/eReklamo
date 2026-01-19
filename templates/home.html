@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - eReklamo{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .hero-text {
+        max-width: 48%;
+    }
+
+    .hero-text h1 {
+        font-family: 'Inter', sans-serif;
+        font-size: 78px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -2px;
+        margin-bottom: 25px;
+    }
+
+    .hero-text p {
+        font-size: 22px;
+        line-height: 1.6;
+        font-weight: 500;
+        max-width: 520px;
+        margin-bottom: 40px;
+    }
+
+    .btn-primary {
+        background: #0b3c6d;
+        color: white;
+        padding: 16px 34px;
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-right: 18px;
+        display: inline-block;
+    }
+
+    .btn-secondary {
+        background: #cfd6dc;
+        color: #111;
+        padding: 16px 34px;
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+    }
+</style>
+
+<div class="hero">
+
+    <div class="hero-text">
+        <h1>
+            Welcome to<br>
+            eReklamo
+        </h1>
+
+        <p>
+            Start interacting with your barangay by submitting complaints or
+            suggestions for a better community.
+        </p>
+
+        <a href="{% url 'complaint_submit' %}" class="btn-primary">
+            File a Complaint
+        </a>
+
+        <a href="{% url 'suggestion_submit' %}" class="btn-secondary">
+            Submit a Suggestions
+        </a>
+    </div>
+
+    <div>
+        <img src="{% static 'home_vector.png' %}" width="480">
+    </div>
+
+</div>
+
+{% endblock %}
